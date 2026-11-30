@@ -1,0 +1,383 @@
+---
+title: "What's new in Astro - November 2026"
+description: "November 2026 - Starlight 0.43, conference videos, and more!"
+publishDate: "November 30, 2026"
+authors:
+  - sarah
+coverImage: "/src/content/blog/_images/whats-new-shared.webp"
+socialImage: "/src/content/blog/_images/whats-new-november/og.webp"
+lang: "en"
+startDate: "2026-11-01"
+endDate: "2026-12-01"
+related:
+  - whats-new-september-2026
+  - whats-new-october-2026
+  
+---
+import MonthlyShowcaseGrid from './_whats-new-components/MonthlyShowcaseGrid.astro';
+import ShowcaseGridById from './_whats-new-components/ShowcaseGridById.astro';
+import ThemeGrid from './_whats-new-components/ThemeGrid.astro';
+import YouTubeGrid from './_whats-new-components/YouTubeGrid.astro';
+import { YouTube } from 'astro-embed';
+import { Tweet } from 'astro-embed';
+import ShowcaseCard from '~/pages/showcase/_components/ShowcaseCard.astro';
+import { getEntry } from 'astro:content';
+import Mention from "/src/components/Mention.astro";
+import Note from '~/components/Note.astro';
+import Blockquote from "/src/components/Blockquote.astro"
+import BlogContentImage from '/src/components/BlogContentImage.astro';
+
+
+{/* Uncomment to load integrations in console for copy / paste */}
+
+{/*
+import MonthlyTools from './_whats-new-components/MonthlyTools.astro';
+
+<MonthlyTools date={frontmatter.startDate} /> 
+*/}
+
+
+Some exciting news from around the Astro ecosystem this month, including:
+
+- [Latest releases](#latest-releases)
+- [Astro Adopters](#astro-adopters)
+- [Weird Wide Web](#weird-wide-web)
+- [Cosmic Canvas](#cosmic-canvas)
+- [Community updates](#community)
+- [Reading List](#content)
+- [Watch Party](#watch-party)
+- [Tips & Tools](#tips--tools)
+- [Themes & Templates](#themes--templates)
+- [Site Showcase](#showcase)
+- [Starlight in the wild](#starlight-in-the-wild)
+
+
+Let's dive right into it!
+
+## Latest releases
+
+Minor releases introduce new features and improvements. Check out what's new!
+
+- [Starlight 0.43](https://github.com/withastro/starlight/blob/main/packages/starlight/CHANGELOG.md#0430) - Support for any Astro style scoping strategy, more control over Pagefind search indexing options, simpler theme select implementation, updated i18next to v27, and more!
+
+## Astro Adopters
+
+From Kohl's to Twitch to Nanostores, some of the biggest names you know from around the globe are using Astro!
+
+export const featuredSites = [
+    'kohls.com',
+    'dev.twitch.tv',
+    'nanostores.net',
+]; 
+
+{/* Use for grids of 2 per row  */}
+ {/*
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+  <ShowcaseCard site={await getEntry('showcase', 'firefox-admin-docs.mozilla.org')} />
+  <ShowcaseCard site={await getEntry('showcase', 'developers.akamai.com')} />
+</div>
+
+*/}
+{/* Use when there are multiples of 3  */}
+<ShowcaseGridById ids={featuredSites} />
+
+See more companies using Astro in our [site showcase](/showcase/), and explore Astro for corporate or enterprise use with one of our [agency partners](/agencies/)!
+
+## Weird Wide Web
+
+Some sites from the last month that show off what you can do with Astro that are quirky, innovative, inspiring, empowering, or just plain fun!
+
+export const monthlySites = [
+ "spinnamesnow.com",
+ "carruler.com",
+ "teckelatlas.com",
+ "ailiste.app",
+ "freeplayclassic.com",
+ "amigurumix.com.br",
+]; 
+
+{/* Use for grids of 2 per row  */}
+{/* 
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+  <ShowcaseCard site={await getEntry('showcase', 'www.achimloobes.com')} />
+  <ShowcaseCard site={await getEntry('showcase', 'howtostore.food',)} />
+  <ShowcaseCard site={await getEntry('showcase', 'quiz-camisetas.moisesvalero.es')} />
+  <ShowcaseCard site={await getEntry('showcase', 'stitchopia.com',)} />
+</div>
+  */}
+
+{/* Use when there are multiples of 3  */}
+<ShowcaseGridById ids={monthlySites} />
+
+## Cosmic Canvas
+
+Didn't think you could do that with Astro? These stunning sites with spectacular visuals and smooth animations prove you can!
+
+export const canvasSites = [
+    "leadout.com.tr",
+    "alexeiraymond.com",
+    "resulty.sk",
+    "robinlopez.fr",
+    "vshslv.com",
+    "www.axion.com.sa",
+];
+
+{/* Use for grids of 2 per row  */}
+{/* 
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+  <ShowcaseCard site={await getEntry('showcase', 'www.marqy.party')} />
+  <ShowcaseCard site={await getEntry('showcase', 'rad.cm',)} />
+  <ShowcaseCard site={await getEntry('showcase', 'internationalmediabuying.com')} />
+  <ShowcaseCard site={await getEntry('showcase', 'orainer.com',)} />
+</div>
+  */}
+
+{/* Use when there are multiples of 3  */}
+<ShowcaseGridById ids={canvasSites} />
+
+## Community
+
+### Astro Team News
+
+Videos are gradually being posted from ViteConf 2026, including some talks from the Astro team. Check them out!
+
+<YouTubeGrid maxCols={2}
+  videos={[
+    { id: "https://www.youtube.com/watch?v=0RG8IFl_5oM", title: "How we drove Astro's GitHub Issues to zero"},
+    { id: "https://www.youtube.com/watch?v=DpGousIPCLk", title: "Denied: What doesn't belong in your documentation"},
+  ]} />
+
+Never miss an Astro event by subscribing to the [Astro Luma Calendar](https://luma.com/astrodotbuild).
+
+
+{/* ### Around the ecosystem */}
+
+
+### Partner Pulse
+
+Find out what's new with our official partners and sponsors:
+
+- Astro is a nominee for the [BairesDev Developers Choice Award for Best Web Frameworks & Libraries](https://www.bairesdev.com/developers-choice-awards/2026/web-frameworks-libraries/).
+
+(And, see why we need your help to [support the future of Astro](https://astro.build/blog/supporting-the-future-of-astro/).)
+
+### Shout-outs
+
+Think we don't notice you? Think again! This month, we'd like to give some 🌮 to:
+
+- [`@Fuan200`](https://github.com/Fuan200) and [`@wigsdev`](https://github.com/wigsdev) for being active contributors to our Spanish docs translation team!
+
+
+## Content
+
+Here's what caught our attention this month: 
+
+- Here's what changed for **Isiaka Kamana** when they [moved 40 client sites over to Astro after 16 years of relying on WordPress](https://x.com/isaackamis2/status/2122923975873360137).
+- **Nico Miguelino** [didn't plan to make an Astro theme](https://nicomiguelino.github.io/blog/i-didnt-plan-to-make-an-astro-theme/), but you know how things go when you try to redesign a site.
+- Find out what happened when **Roma Komarov** updated [from Astro 5.16.2 straight to 7.4.4](https://blog.kizu.dev/astro-v5-to-v7-upgrade/)... and maybe it's time to upgrade an outdated Astro site of yours, too!
+- **Andrew** reports on [the state of TanStack Start, Redact, and Astro on the same site](https://thingsandrewcaresabout.com/2026/11/11/special-edition-tanstack-vs-astro/): a controlled two-site benchmark that measures browser downloads, cold loading, crawlable HTML and warm server rendering.
+- **Sam Rexford** gives [43 reasons to choose Astro on Cloudflare instead of WordPress in 2026](https://x.com/samrexford/status/2125274748884275529) ...  (plus when you SHOULDN'T).
+- **Tanvir Faisal** wants to help you move from [WordPress to Astro with a complete guide to migrating and hosting](https://flywp.com/blog/21216/wordpress-to-astro/).
+- **Headlark** [checked 3,197 Astro sites for SEO basics](https://headlark.com/guides/astro-seo-study) and reported their findings, including ways to improve your Astro site's SEO.
+
+
+
+Because you can never get tired of Astro, here's even more community content!
+
+### Migration Stories
+
+- [Wix headless with Astro: before and after, measured](https://www.simonabrahamworks.com/work/wix-headless-astro)
+- [Is Your Website Invisible to ChatGPT? Why Revved Up Left WordPress](https://revvedupgtm.com/answer-engine-optimization-why-we-left-wordpress/)
+- [How we cut our CI from an hour to under 3 minutes](https://x.com/0xZoZoZo/status/2122477327003140194)
+<Tweet id="https://x.com/w_kocjan/status/2124997410975838334" />
+
+### How-to Articles
+
+- [Add Mermaid diagrams to your Starlight documentation using Pele](https://hideoo.dev/notes/starlight-add-mermaid-diagrams-using-pele)
+- [Atmosphere Comments for Astro: Bluesky comments on your own site](https://saltedlolly.com/2026/11/03/atmosphere-comments-for-astro)
+
+### ... and more!
+
+- [Fumapress v2 releases with Astro support](https://press.fumadocs.dev/blog/fumapress-v2#astro)
+- [Do you actually need a headless CMS for your blog?](https://dev.to/schoberg/do-you-actually-need-a-headless-cms-for-your-blog-1k9g)
+- [My New Home, Forged in the Ways of the Old Web](https://aria.dog/barks/new-home-old-web/)
+- [Remark and rehype plugins, ported to Sätteri](https://satteri-plugins.js.org/)
+
+<Tweet id="https://x.com/stan_peev/status/2123776809456239040#m" />
+
+## Watch Party
+
+Be sure to follow [Astro's official YouTube channel](https://www.youtube.com/astrodotbuild) for content from the team!
+
+### Astro on demand
+
+Grab your popcorn and make a playlist of your faves! 🍿
+
+<YouTubeGrid maxCols={3}
+  videos={[
+    { id: "https://www.youtube.com/watch?v=9TcoCENnBow", title: "Finally, some good news..."},
+    { id: "https://www.youtube.com/watch?v=3n2m2xSWy8w", title: "What happens when agents maintain an open source framework Lessons from Astro"},
+    { id: "https://www.youtube.com/watch?v=x9mtLxx2DS0", title: "Build Your Own Tipping App (Astro, Vue, Supabase & Stripe)"},
+    { id: "https://www.youtube.com/watch?v=uQEmTzEQ5rU", title: "Send Email From Astro: Astro Actions, astro:env Secrets and Forms"},
+    { id: "https://www.youtube.com/watch?v=1zDcBCgVLLQ", title: "The Only Way Clients Should Edit Their Websites - The Astro and Sanity CMS Solution"},
+    { id: "https://www.youtube.com/watch?v=DMTHumW9gB0", title: "From Kadence to Astro: The Future of WP Page Builders"},
+    { id: "https://www.youtube.com/watch?v=zM7EQoCGnP8", title: "How I migrated my Wordpress website to Cloudflare with Claude Code"},
+    { id: "https://www.youtube.com/watch?v=eZ6bnAipTOo", title: "15 Years of WordPress. Here's How I Migrate Sites to Astro in 7 Steps (Claude Code)"},
+    { id: "https://www.youtube.com/watch?v=gjA9Txy8n6c", title: "Let Clients Edit Your Astro Site Like WordPress (Without WordPress)"},
+    { id: "https://www.youtube.com/watch?v=5JUxS3wfBAY", title: "How to Migrate a WordPress Site to EmDash: A Demo Tutorial"},
+    { id: "https://www.youtube.com/watch?v=fALuqj7hUwo", title: "EmDash Deep Dive: Build a Real Website with the New Astro CMS (Full Tutorial 2026)"},
+    { id: "https://www.youtube.com/watch?v=RGvDeQcmKy0", title: "The Web Design Shift: Why More Creators Are Leaving WordPress Maintenance Behind"},
+    { id: "https://www.youtube.com/watch?v=_hp_tn5xo5E", title: "Stop Using WordPress! (What to Use Instead)"},
+    { id: "https://www.youtube.com/watch?v=Yk-MKFpHRz8", title: "The Zero-Cold-Start Edge Stack: Astro 7, Cloudflare Workers, D1 & Better-Auth (Full Course Overview)"},
+    { id: "https://www.youtube.com/watch?v=kIjHAA0dLes", title: "AI Landing Page Reviewer (Simple Tutorial!)"},
+    { id: "https://www.youtube.com/watch?v=GE46tvwgaVA", title: "I built a custom ScoreApp feature for my agency site and you should too!"},
+    { id: "https://www.youtube.com/watch?v=t4Wmxl_xGdM", title: "Stacki Visual Building Crash Course"},
+    { id: "https://www.youtube.com/watch?v=SIOSqM2dhGQ", title: "Building an E-Commerce & Payment Gateway | Live Coding #1 (Astro)"},
+  ]}
+/> 
+
+## Tips & Tools
+
+See some of the latest community-built [utilities and integrations](/integrations/) to help you build with Astro. 🛠
+
+- [@gatilab/emdash-footnotes](https://github.com/gatilab/emdash-footnotes#readme): Accessible footnotes for EmDash.
+- [@ohos-ports/playform-inline](https://github.com/ohos-ports/playform-inline#readme): Brings beasties to your Astro project: a plugin that inlines your app's critical CSS and lazy-loads the rest.
+- [@pauserratgutierrez/astro-bun](https://github.com/pauserratgutierrez/astro-bun#readme): Astro adapter for Bun: on-demand rendering on Bun.serve, with static files precompressed at build time and served from memory.
+- [@postr/astro](https://github.com/grantcodes/postr): Astro content loaders for Postr posts.
+- [@purview-dev/astroc4](https://purview.dev/projects/astroc4/): Interactive LikeC4 architecture diagrams for Astro and Starlight: `<LikeC4View>`, likec4 fences, and LikeC4 syntax highlighting derived from the live Langium grammar.
+- [@runbun/astro](https://docs.runbun.dev/guides/astro/): Code blocks highlighted with `@pierre/highlights` that turn into a runnable Bun playground (runbun.dev) on click.
+- [@someonewithpc/paper-astro](https://paper.js.hsal.es): `<PaperStack>` and `<PaperBook>` for Astro: pages you turn by folding the corner, or across a book's spine.
+- [@vernaillen/astro-footer](https://github.com/vernaillen/vernaillen-footer#readme): Astro integration that adds a thin 'created & maintained by' footer to every page.
+- [@vicacha-devs/astro-tiptap-blocks](https://vicacha-devs.github.io/astro-tiptap-blocks/): Zero-JS Astro block components and themeable renderer for Tiptap & ProseMirror rich text (JSON, HTML & Markdown).
+- [@xsynaptic/astro-lexical](https://github.com/xsynaptic/astro-payload/tree/main/packages/astro-lexical#readme): Render Lexical rich text in Astro, with a Payload preset.
+- [@xsynaptic/astro-pagefind](https://github.com/xsynaptic/astro-lab/tree/main/packages/astro-pagefind#readme): Pagefind search for Astro, with a versioned bundle.
+- [@xsynaptic/astro-syndication](https://github.com/xsynaptic/astro-lab/tree/main/packages/astro-syndication#readme): Helpers for standardizing syndication in Astro: a shared item model, off-page rendering, feed-safe HTML, and an RSS writer.
+- [astro-agent-kit](https://github.com/J-Klakus/astro-agent-kit#readme): Zero-config agent discovery for Astro: `llms.txt`, schema feeds, schemamap, IndexNow, and Markdown alternates.
+- [astro-agent-markdown](https://github.com/lukasz-adamski/astro-agent-markdown#readme): Astro integration that serves a clean Markdown version of every page to AI agents: static `.md` files, content negotiation and `llms.txt`.
+- [astro-atmosphere-comments](https://github.com/saltedlolly/astro-atmosphere-comments#readme): Atmosphere Comments for Astro: Bluesky comments, likes, reposts and quote posts for Astro sites.
+- [astro-atmosphere-publishing](https://github.com/saltedlolly/astro-atmosphere-publishing#readme): Publish your Astro site to the Atmosphere with Standard.site: records for every post, Bluesky announcements, and the tags that connect each page to them.
+- [astro-better-glossary](https://better-static-sites.github.io): JSON glossary for Astro: `[[term]]` links in MDX with accessible definition tooltips, a glossary page component, and build errors for unknown terms.
+- [astro-better-og-images](https://better-static-sites.github.io): Astro integration that generates Open Graph title cards and resized social preview images at build time, with sharp and no browser.
+- [astro-broken-links](https://github.com/MrGKanev/astro-broken-links#readme): Streaming link validation for Astro builds, with anchors, assets and CI reports.
+- [astro-buffalo](https://github.com/HiroAgustin/astro-buffalo#readme): Share newly published Astro articles through Buffer.
+- [astro-dither](https://www.npmjs.com/package/astro-dither): Animated dither backgrounds, gradients and image effects for Astro. No React.
+- [astro-eclipse](https://astro-eclipse-docs.vercel.app): Astro integration for theme switching with animated View Transitions: circle reveal, wipe, blinds and more. No flash, survives ClientRouter navigation.
+- [astro-elucidate](https://github.com/elucidatejs/elucidate#readme): Web-native scientific articles for Astro, in the spirit of Distill.
+- [astro-favicon-kit](https://www.npmjs.com/package/astro-favicon-kit): Minimal canonical favicon set for Astro.
+- [astro-friendly-feed](https://github.com/saltedlolly/astro-friendly-feed#readme): Friendly Feed for Astro: people who open your RSS or Atom feed in a browser see a friendly page explaining how to subscribe while feed readers still get the feed. No XSLT.
+- [astro-geo](https://github.com/zuandabaransyahputra/astro-geo#readme): Astro integration for SEO and generative engine optimisation (GEO): `llms.txt`, `llms-full.txt` and typed, injection-safe JSON-LD.
+- [astro-glyphcut](https://github.com/ecelustka/astro-glyphcut#readme): Astro 7 font provider that subsets fonts at build time.
+- [astro-iconrx](https://github.com/BracoZS/iconrx-web/tree/main/packages/astro-iconrx#readme): Lightweight Astro icon integration: local SVGs, auto-download from Iconify in dev, 100% static in build.
+- [astro-loader-google-docs](https://github.com/cedricdelpoux/google-docs-sync/tree/main/packages/astro-loader-google-docs#readme): Astro content loader to use Google Docs as a data source.
+- [astro-og-image-kit](https://www.npmjs.com/package/astro-og-image-kit): Build-time Open Graph images for Astro: satori + resvg, brandable backgrounds, repo fonts, and a content-hash cache.
+- [astro-precompressor](https://github.com/jpc-ae/astro-precompressor#readme): Precompresses Astro output document files to Brotli (.br), Gzip (.gz) and optionally Zstandard (.zst).
+- [astro-rbac](https://github.com/efimov-code/astro-rbac#readme): Zero-dependency, type-safe RBAC and ABAC authorization library for Astro.
+- [astro-standard-publication](https://tangled.org/samclemente.me/astro-standard-publication): Reusable static Astro publication infrastructure: Standard.site content, browser AT Protocol interactions and Portable Text.
+- [astro-vault](https://github.com/manuel-cerezo/astro-vault#readme): Publish an Obsidian vault with any Astro site: wikilinks, image embeds, callouts, backlinks and a folder tree on top of content collections.
+- [contour-deck](https://github.com/wayne930242/contour-deck#readme): Outline-first slide decks on real DOM: blocks, slides, pages.
+- [pulsoicon-astro](https://pulsoicon.com): 9955 animated Astro icons, each with its own hand-written motion. Rendered on the server; only the icons on the page ship their motion. The same icons, props and motion as `pulsoicon-react`.
+- [u1i18n-astro](https://github.com/Peburu01/u1i18n#readme): Zero-markup i18n for Astro: translate your site without `t()` calls. A Vite plugin finds every piece of copy at build time, keeps links and formatting as placeholders, and serves per-locale JSON catalogs.
+- [u1webcore](https://github.com/Peburu01/u1webcore#readme): Astro SEO integration: meta tags, Open Graph images, JSON-LD schema, sitemaps, `robots.txt`, `llms.txt` (AEO/GEO for AI search), redirects, consent banner and an SEO audit CLI.
+- [website2mcp](https://github.com/onbuyuka/website2mcp#readme): Turn any website - live URL, build output, or source folder - into a read-only MCP server for AI assistants.
+
+{/*
+
+### SEO/AEO
+
+
+### CMS/text editors
+
+
+### Design systems and UI kits
+
+
+
+### Images and Animations
+
+
+### Markdown, Text, and more
+
+
+
+
+### Internationalization and Localization
+
+
+
+### Content loaders
+
+- [@nohead/astro](https://nohead.io): Astro content loader and image service for Nohead
+
+
+
+### Dev toolbar apps 
+### Astro integrations by and for other tools
+
+
+*/}
+
+### Starlight
+
+- [starlight-annotations](https://alessandroros.github.io/starlight-annotations/): Let readers highlight text and leave notes on Starlight docs. Notes are committed to your Git repository on GitHub, GitLab, Gitea or Forgejo.
+- [starlight-glossary](https://github.com/fengyiqicoder/starlight-glossary): Glossary for Starlight docs: terms from one list get a tooltip with their definition wherever they appear, plus a generated glossary page. Free, no account, no backend.
+- [starlight-onetag](https://github.com/fengyiqicoder/starlight-onetag): AI for Starlight docs, no backend: Ask AI dialog, AI answers in search, one-click page translation for readers, Explain this code, page summaries and ask-about-selection. Answers via OneTag AI with a public key.
+- [starlight-page-feedback](https://github.com/fengyiqicoder/starlight-page-feedback): "Was this page helpful?" for Starlight docs. Votes go to the analytics you already run (Plausible, Umami, GA, PostHog, Fathom) or your endpoint; a "No" can become a prefilled GitHub issue. Free, no account, no backend.
+- [starlight-page-history](https://alessandroros.github.io/starlight-page-history/): Show every version of a Starlight page and what changed, paragraph by paragraph, built from your Git history.
+- [starlight-reading-time](https://github.com/fengyiqicoder/starlight-reading-time): Reading time and last-updated date under every Starlight page title, plus a note on pages that have not been updated in a long time. Handles Chinese, Japanese and Korean. Free, no account, no backend.
+- [starlight-share-highlight](https://github.com/fengyiqicoder/starlight-share-highlight): Select text in Starlight docs to copy a link that jumps to and highlights exactly that text, or copy it as a quote with a link back. Free, no account, no backend.
+- [starlight-violet](https://mariatta.ca/starlight-violet/): Violet: a Starlight plugin for architecture notes, plans and decisions that live beside the code, read in place and checked against their front matter.
+
+## Themes & Templates
+
+Several Astro themes were added to the [Astro theme catalogue](https://astro.build/themes/) this month. Get a jump start on a fresh new project by starting with a theme!
+
+export const excludedThemes=[
+  "coleman-astro-sanity-cms",
+  "duckbutt-astro-sanity-cms",
+  "duckbutt-astro-emdash-cms",
+  "jacobsen-astro-emdash-cms",
+  "kinfolk-astro-emdash-cms",
+  "kinfolk-astro-sanity-cms",
+  "offcut-astro-sanity-cms",
+  "ottis-astro-sanity-cms",
+  "scarlet-astro-sanity-cms",
+  "halden-astro-sanity-cms",
+]
+
+<ThemeGrid date={frontmatter.startDate} excluded={excludedThemes} />
+
+## Showcase
+
+Looking for even more inspiration? See all the community member websites submitted to [the Astro showcase](https://astro.build/showcase/) this month. [Submit your site built with Astro!](https://astro.build/showcase/submit/)
+
+{/* 
+<MonthlyShowcaseGrid startDate={frontmatter.startDate} endDate={frontmatter.endDate} /> 
+*/}
+
+export const excludedSites = [...featuredSites, ...monthlySites, ...canvasSites, "xensoft.gr"]
+
+<MonthlyShowcaseGrid startDate={frontmatter.startDate} endDate={frontmatter.endDate} exclude={excludedSites} /> 
+
+Want your site to be included? [Submit it to the Astro Showcase Site](https://astro.build/showcase/submit/).
+
+## Starlight in the wild
+
+It's always exciting to stumble across more docs built with Starlight. Here's what our community noticed this month:
+
+<MonthlyShowcaseGrid starlight startDate={frontmatter.startDate} endDate={frontmatter.endDate} exclude={excludedSites} />
+
+Spot someone using Starlight for their docs? We want to know about it! [Submit it to the Astro Showcase Site](https://astro.build/showcase/submit/).
+
+## That’s a wrap! 👋
+
+Thanks for spending another month with us!
+
+<Note>
+Want to be considered for next month's post? Submit or share your sites, themes, articles, videos, integrations, and more:
+
+- ⭐ to the [site showcase](/showcase/submit/)
+- 🎨 to the [theme catalogue](https://portal.astro.build/) - (Please update your existing themes to v7!)
+- 📦 with the [proper keyword in your `package.json`](https://docs.astro.build/en/reference/publish-to-npm/#packagejson-data)
+- 💬 on social media tagging the Astro account
+- ... and of course, in [our Discord `#showcase` channel](https://astro.build/chat)!
+</Note>

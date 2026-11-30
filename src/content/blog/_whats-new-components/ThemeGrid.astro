@@ -5,6 +5,7 @@ import ThemeCard from './ThemeCard.astro';
 interface Props {
 	/** An ISO date string for the month you want to display themes for, e.g. `2024-06-01` will show themes published in June 2024. */
 	date: string;
+	excluded?: string[];
 }
 
 const date = new Date(Astro.props.date);
@@ -20,7 +21,7 @@ const monthStart = new Date(date.getFullYear(), date.getMonth());
 const monthEnd = endOfMonth(date);
 const themes = await getCollection(
 	'themesForBlogPosts',
-	(entry) => entry.data.publishDate >= monthStart && entry.data.publishDate <= monthEnd,
+	(entry) => !Astro.props.excluded?.includes(entry.id) && entry.data.publishDate >= monthStart && entry.data.publishDate <= monthEnd,
 );
 ---
 
