@@ -21,7 +21,10 @@ const monthStart = new Date(date.getFullYear(), date.getMonth());
 const monthEnd = endOfMonth(date);
 const themes = await getCollection(
 	'themesForBlogPosts',
-	(entry) => !Astro.props.excluded?.includes(entry.id) && entry.data.publishDate >= monthStart && entry.data.publishDate <= monthEnd,
+	(entry) =>
+		!Astro.props.excluded?.includes(entry.id) &&
+		entry.data.publishDate >= monthStart &&
+		entry.data.publishDate <= monthEnd,
 );
 ---
 
