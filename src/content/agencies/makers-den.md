@@ -33,7 +33,7 @@ Your editors review, refine and publish the changes.
 
 Your marketers and designers work directly with the senior engineers building your site. We review working pages together, demonstrate how they work in the CMS and agree on priorities as the project progresses.
 
-> “We highly recommend Maker’s Den to anyone looking for a reliable, professional, and proactive development partner.”
+> “We highly recommend Makers’ Den to anyone looking for a reliable, professional, and proactive development partner.”
 >
 > — Pedro Miranda, CEO at Youdera
 
