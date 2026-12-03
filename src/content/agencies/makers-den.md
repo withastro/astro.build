@@ -1,5 +1,5 @@
 ---
-name: Makers' Den GmbH
+name: Makers’ Den
 location: North America / Europe
 url: https://makersden.io/
 image: ./makers-den.webp
@@ -32,3 +32,9 @@ Your editors review, refine and publish the changes.
 ### Work directly with your engineers
 
 Your marketers and designers work directly with the senior engineers building your site. We review working pages together, demonstrate how they work in the CMS and agree on priorities as the project progresses.
+
+> “We highly recommend Makers’ Den to anyone looking for a reliable, professional, and proactive development partner.”
+>
+> — Pedro Miranda, CEO at Youdera
+
+[Read about our work with Youdera and Y-tu](https://makersden.io/blog/case-study-ytu)
