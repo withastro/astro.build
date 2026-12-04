@@ -818,6 +818,9 @@ const scraper = new ShowcaseScraper({
 		'http://www.equipmentcapitalindex.com',
 		// 2026-11-23
 		'https://anibadigital.com',
+		// 2026-12-04
+		'https://motivationfourzero.com',
+		'https://www.goldlinedc.nl',
 	],
 });
 await scraper.run();
