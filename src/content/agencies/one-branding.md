@@ -1,7 +1,7 @@
 ---
 name: One Branding
 location: North America
-url: https://www.onedsm.com/
+url: https://www.onedsm.com/?utm_source=astro&utm_medium=referral&utm_campaign=astro_partner_listing
 image: ./one-branding.webp
 imageAlt: ''
 contactLink: mailto:hello@onedsm.com
