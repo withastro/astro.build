@@ -26,8 +26,8 @@ Explore what's new in this release:
 - **[Portable build output](#portable-build-output)**
 - **[New `@astrojs/image-napi` image service](#new-astrojsimage-napi-image-service)**
 - **[Custom server islands route prefix](#custom-server-islands-route-prefix)**
-- **[Experimental: collection storage drivers](#experimental-collection-storage-drivers)**
-- **[Experimental: collection metadata](#experimental-collection-metadata)**
+- **[Experimental: Collection Storage Drivers](#experimental-collection-storage-drivers)**
+- **[Experimental: Collection Metadata](#experimental-collection-metadata)**
 - **[Community](#community)**
 
 To upgrade an existing project, use the automated `@astrojs/upgrade` CLI tool. Alternatively, upgrade manually by running the upgrade command for your package manager:
@@ -66,15 +66,115 @@ Upgrade `@astrojs/node` and `@astrojs/mdx` alongside `astro` if you use them.
 
 {/* https://github.com/withastro/astro/pull/18550 */}
 
-## Experimental: collection storage drivers
+## Experimental: Collection Storage Drivers
 
-{/* RFC: https://github.com/withastro/roadmap/pull/1459 */}
-{/* Stack: https://github.com/withastro/astro/pull/18576 → https://github.com/withastro/astro/pull/18632 */}
+By default, Astro bundles your build-time content collections with your site and loads every entry of every collection into memory the first time a page reads one. For most sites, that's fast and simple. On larger sites with thousands of entries, though, shipping all of that data with your server and keeping it in memory adds up quickly, especially when an on-demand page only needs a single entry.
 
-## Experimental: collection metadata
+Astro 7.5 introduces `experimental.collectionStorageDrivers`, which lets you keep individual build-time collections in a storage driver, such as an SQLite database, instead of the bundled data store. Entries are read from the driver when a page asks for them and aren't kept in memory.
 
-{/* RFC: https://github.com/withastro/roadmap/pull/1459 */}
-{/* Stack: https://github.com/withastro/astro/pull/18593 → https://github.com/withastro/astro/pull/18633 */}
+Turn it on in your Astro configuration:
+
+```js title="astro.config.mjs" ins={4-6}
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  experimental: {
+    collectionStorageDrivers: true,
+  },
+});
+```
+
+Astro ships an official SQLite driver, `@astrojs/collection-storage-sqlite` (backed by `@libsql/client`), that works with both local SQLite files and remote libSQL databases such as Turso. Pass a `storage` option to `defineCollection()` for the collections you want to store externally; collections without `storage` stay bundled as before:
+
+```ts title="src/content.config.ts" ins={3,7}
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { sqlite } from '@astrojs/collection-storage-sqlite';
+
+const docs = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/docs' }),
+  storage: sqlite({ url: 'file:collections.db' }),
+});
+
+export const collections = { docs };
+```
+
+With this flag enabled, `getCollection()`, `getEntry()`, and `getEntries()` also accept a `content: false` option to omit `body` and `rendered`. This is especially useful in `getStaticPaths()`, where you often only need entry IDs or frontmatter data to list your routes:
+
+```astro title="src/pages/docs/[id].astro" ins="content: false"
+---
+import { getCollection, getEntry, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const docs = await getCollection({ name: 'docs', content: false });
+  return docs.map((doc) => ({ params: { id: doc.id } }));
+}
+
+const entry = await getEntry('docs', Astro.params.id);
+const { Content } = await render(entry);
+---
+
+<Content />
+```
+To learn more, see the [experimental collection storage drivers documentation](https://docs.astro.build/en/reference/experimental-flags/collection-storage-drivers/) or share feedback in the [enhanced content collections RFC](https://github.com/withastro/roadmap/pull/1459).
+
+## Experimental: Collection Metadata
+
+Reading a content collection requires knowing its name up front, like `getCollection('docs')`. That works well in your own project, where you control the names, but libraries and themes can't know what a user named their collections without extra configuration or hardcoded conventions.
+
+Astro 7.5 adds `experimental.collectionMetadata`, which lets runtime code, integrations, and Markdown plugins list a project's collections and recognize them by **descriptors**—JSON-serializable properties attached by a loader or in a collection's configuration.
+
+Enable the flag in your Astro configuration:
+
+```js title="astro.config.mjs" ins={4-6}
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  experimental: {
+    collectionMetadata: true,
+  },
+});
+```
+
+Attach descriptors in `defineCollection()` (or `defineLiveCollection()`), or directly on a custom `Loader` via `Loader.descriptors`:
+
+```ts title="src/content.config.ts" ins={6}
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const guides = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/guides' }),
+  descriptors: { myDocs: 'docs' },
+});
+
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/blog' }),
+});
+
+export const collections = { guides, blog };
+```
+
+Then call `getCollectionsMetadata()` from `astro:content` to list all configured collections (with their `name`, `type`, `loader`, and `descriptors`, without loading their entries) and filter for the ones you care about:
+
+```ts
+import { getCollection, getCollectionsMetadata } from 'astro:content';
+
+const docs = (await getCollectionsMetadata())
+  .filter((collection) => collection.type === 'build-time')
+  .filter((collection) => collection.descriptors.myDocs === 'docs');
+
+for (const { name } of docs) {
+  const entries = await getCollection(name);
+}
+```
+
+The flag also opens up collection metadata to integrations and Markdown plugins:
+
+- A new `astro:collections:resolved` integration hook, triggered before content collection loaders run, receives the metadata of your build-time collections as soon as Astro reads `src/content.config.ts`, letting integrations set up virtual modules or other wiring ahead of time.
+- The hook `astro:build:done` now receives `collections.metadata` and `collections.entries(name, { content })` so integrations can validate or process build-time collections without workarounds.
+- Sätteri plugins receive the entry's collection metadata on `ctx.data.astro.collection`, and remark and rehype plugins receive it on `file.data.astro.collection`, making it straightforward to target transformations at specific collections.
+
+To learn more, see the [experimental collection metadata documentation](https://docs.astro.build/en/reference/experimental-flags/collection-metadata/) or share feedback in the [enhanced content collections RFC](https://github.com/withastro/roadmap/pull/1459).
 
 ## Other improvements
 
