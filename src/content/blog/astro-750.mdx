@@ -48,7 +48,15 @@ yarn upgrade astro --latest
 
 ## Portable build output
 
-{/* https://github.com/withastro/astro/pull/18323 */}
+Astro 7.5 lets you build your site in CI and deploy `dist/` to a different directory or machine without rebuilding. Previously, Astro’s generated server code used absolute paths from the build machine to find files at runtime. Moving `dist/` could leave the server looking for prerendered pages and static assets in the old directory. Astro now resolves those paths relative to the server entrypoint, so you can also reuse a cached build when your CI checkout path changes.
+
+If you use the [Node adapter in standalone mode](https://docs.astro.build/en/guides/integrations-guide/node/#standalone), deploy `dist/` with your runtime dependencies in a `node_modules/` directory next to it. From the directory containing both, start the server as usual:
+
+```sh
+node dist/server/entry.mjs
+```
+
+Upgrade `@astrojs/node` and `@astrojs/mdx` alongside `astro` if you use them.
 
 ## New `@astrojs/image-napi` image service
 
