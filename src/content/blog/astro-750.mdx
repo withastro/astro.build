@@ -1,6 +1,6 @@
 ---
 title: 'Astro 7.5'
-description: 'Astro 7.5 stabilizes parallel prerendering, makes build output portable, and adds a new @astrojs/image-napi image service, a configurable server islands route prefix, and experimental collection storage drivers and collection metadata.'
+description: 'Astro 7.5 makes build output portable and adds a new @astrojs/image-napi image service, a configurable server islands route prefix, and experimental collection storage drivers and collection metadata.'
 publishDate: '2026-12-10'
 authors:
   - ema
@@ -23,7 +23,6 @@ import Note from '/src/components/Note.astro';
 
 Explore what's new in this release:
 
-- **[Stable parallel prerendering](#stable-parallel-prerendering)**
 - **[Portable Build Output](#portable-build-output)**
 - **[New `@astrojs/image-napi` image service](#new-astrojsimage-napi-image-service)**
 - **[Custom server islands route prefix](#custom-server-islands-route-prefix)**
@@ -43,10 +42,6 @@ pnpm upgrade astro --latest
 yarn upgrade astro --latest
 ```
 
-## Stable parallel prerendering
-
-{/* https://github.com/withastro/astro/pull/18906 */}
-
 ## Portable Build Output
 
 Astro 7.5 lets you build your site in CI and deploy `dist/` to a different directory or machine without rebuilding. Previously, Astro’s generated server code used absolute paths from the build machine to find files at runtime. Moving `dist/` could leave the server looking for prerendered pages and static assets in the old directory. Astro now resolves those paths relative to the server entrypoint, so you can also reuse a cached build when your CI checkout path changes.
@@ -61,7 +56,22 @@ Upgrade `@astrojs/node` and `@astrojs/mdx` alongside `astro` if you use them.
 
 ## New `@astrojs/image-napi` image service
 
-{/* https://github.com/withastro/astro/pull/18538 */}
+Astro 7.5 introduces `@astrojs/image-napi`, a new image service powered by [`@napi-rs/image`](https://image.napi.rs), an image processing library written in Rust that can offer better performance in select cases.
+
+Install the package, then pass `napiImageService()` to the `image.service` option in your Astro configuration:
+
+```js title="astro.config.mjs" ins={2,5-7}
+import { defineConfig } from 'astro/config';
+import { napiImageService } from '@astrojs/image-napi';
+
+export default defineConfig({
+  image: {
+    service: napiImageService(),
+  },
+});
+```
+
+To learn more, including the available options and limitations compared to Sharp, see the [`@astrojs/image-napi` API reference](https://docs.astro.build/en/reference/image-services/napi-rs-image/).
 
 ## Custom server islands route prefix
 
