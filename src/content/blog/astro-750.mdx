@@ -4,6 +4,7 @@ description: 'Astro 7.5 stabilizes parallel prerendering, makes build output por
 publishDate: '2026-12-10'
 authors:
   - ema
+  - florian
 coverImage: '/src/content/blog/_images/astro-740/blog-post-astro-7.4.webp'
 socialImage: '/src/content/blog/_images/astro-740/og-astro-7.4.webp'
 lang: 'en'
@@ -23,7 +24,7 @@ import Note from '/src/components/Note.astro';
 Explore what's new in this release:
 
 - **[Stable parallel prerendering](#stable-parallel-prerendering)**
-- **[Portable build output](#portable-build-output)**
+- **[Portable Build Output](#portable-build-output)**
 - **[New `@astrojs/image-napi` image service](#new-astrojsimage-napi-image-service)**
 - **[Custom server islands route prefix](#custom-server-islands-route-prefix)**
 - **[Experimental: Collection Storage Drivers](#experimental-collection-storage-drivers)**
@@ -46,7 +47,7 @@ yarn upgrade astro --latest
 
 {/* https://github.com/withastro/astro/pull/18906 */}
 
-## Portable build output
+## Portable Build Output
 
 Astro 7.5 lets you build your site in CI and deploy `dist/` to a different directory or machine without rebuilding. Previously, Astro’s generated server code used absolute paths from the build machine to find files at runtime. Moving `dist/` could leave the server looking for prerendered pages and static assets in the old directory. Astro now resolves those paths relative to the server entrypoint, so you can also reuse a cached build when your CI checkout path changes.
 
