@@ -75,16 +75,16 @@ To learn more, including the available options and limitations compared to Sharp
 
 ## Custom server islands route prefix
 
-By default, Astro serves [server islands](https://docs.astro.build/en/guides/server-islands/) under `/_server-islands/`. If you run multiple sites on the same domain or route traffic by path prefix, that shared default makes it hard to tell which server should handle a request.
+By default, Astro serves [server islands](https://docs.astro.build/en/guides/server-islands/) under `/_server-islands/`. If your routing setup or reverse proxy expects requests under a specific path, you can now customize that prefix with `serverIslands.routePrefix`.
 
-Astro 7.5 adds a `serverIslands.routePrefix` configuration option so you can customize the prefix for server island requests. The value must start and end with `/`, and if you have a `base` path configured, Astro prepends it automatically:
+The value must start and end with `/`, and if you have a `base` path configured, Astro prepends it automatically:
 
 ```js title="astro.config.mjs" ins={4-6}
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   serverIslands: {
-    routePrefix: '/app1/_internal-islands/',
+    routePrefix: '/proxied/_internal-islands/',
   },
 });
 ```
