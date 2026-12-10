@@ -1,0 +1,225 @@
+---
+title: 'Astro 7.5'
+description: 'Astro 7.5 makes build output portable and adds a new @astrojs/image-napi image service, a configurable server islands route prefix, and experimental collection storage drivers and collection metadata.'
+publishDate: '2026-12-10'
+authors:
+  - ema
+  - florian
+  - erika
+coverImage: '/src/content/blog/_images/astro-750/blog-post-astro-7.5.png'
+socialImage: '/src/content/blog/_images/astro-750/og-astro-7.5.png'
+lang: 'en'
+homepageLink:
+  title: 'Astro 7.5'
+  subtitle: 'Available now!'
+related:
+  - astro-740
+  - astro-730
+---
+
+import Mention from '/src/components/Mention.astro';
+import Note from '/src/components/Note.astro';
+
+**Astro 7.5 is here!** With this release, Astro makes your build output portable across directories and machines, adds a new Rust-powered image service with `@astrojs/image-napi`, and lets you customize the route prefix for server islands. It also introduces two new experimental content collection features: storage drivers for keeping large collections out of memory, and collection metadata for discovering collections by descriptors.
+
+Explore what's new in this release:
+
+- **[Portable Build Output](#portable-build-output)**
+- **[New `@astrojs/image-napi` image service](#new-astrojsimage-napi-image-service)**
+- **[Custom server islands route prefix](#custom-server-islands-route-prefix)**
+- **[Experimental: Collection Storage Drivers](#experimental-collection-storage-drivers)**
+- **[Experimental: Collection Metadata](#experimental-collection-metadata)**
+- **[Community](#community)**
+
+To upgrade an existing project, use the automated `@astrojs/upgrade` CLI tool. Alternatively, upgrade manually by running the upgrade command for your package manager:
+
+```sh
+# Recommended:
+npx @astrojs/upgrade
+
+# Manual:
+npm install astro@latest
+pnpm upgrade astro --latest
+yarn upgrade astro --latest
+```
+
+## Portable Build Output
+
+Astro 7.5 lets you build your site in CI and deploy `dist/` to a different directory or machine without rebuilding. Previously, Astro’s generated server code used absolute paths from the build machine to find files at runtime. Moving `dist/` could leave the server looking for prerendered pages and static assets in the old directory. Astro now resolves those paths relative to the server entrypoint, so you can also reuse a cached build when your CI checkout path changes.
+
+If you use the [Node adapter in standalone mode](https://docs.astro.build/en/guides/integrations-guide/node/#standalone), deploy `dist/` with your runtime dependencies in a `node_modules/` directory next to it. From the directory containing both, start the server as usual:
+
+```sh
+node dist/server/entry.mjs
+```
+
+Upgrade `@astrojs/node` and `@astrojs/mdx` alongside `astro` if you use them.
+
+## New `@astrojs/image-napi` image service
+
+Astro 7.5 introduces `@astrojs/image-napi`, a new image service powered by [`@napi-rs/image`](https://image.napi.rs), an image processing library written in Rust that can offer better performance in select cases.
+
+Install the package, then pass `napiImageService()` to the `image.service` option in your Astro configuration:
+
+```js title="astro.config.mjs" ins={2,5-7}
+import { defineConfig } from 'astro/config';
+import { napiImageService } from '@astrojs/image-napi';
+
+export default defineConfig({
+  image: {
+    service: napiImageService(),
+  },
+});
+```
+
+To learn more, including the available options and limitations compared to Sharp, see the [`@astrojs/image-napi` API reference](https://docs.astro.build/en/reference/image-services/napi-rs-image/).
+
+## Custom server islands route prefix
+
+By default, Astro serves [server islands](https://docs.astro.build/en/guides/server-islands/) under `/_server-islands/`. If your routing setup or reverse proxy expects requests under a specific path, you can now customize that prefix with `serverIslands.routePrefix`.
+
+The value must start and end with `/`, and if you have a `base` path configured, Astro prepends it automatically:
+
+```js title="astro.config.mjs" ins={4-6}
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  serverIslands: {
+    routePrefix: '/proxied/_internal-islands/',
+  },
+});
+```
+
+To learn more, see the [`serverIslands.routePrefix` configuration reference](https://docs.astro.build/en/reference/configuration-reference/#serverislandsrouteprefix).
+
+## Experimental: Collection Storage Drivers
+
+By default, Astro bundles your build-time content collections with your site and loads every entry of every collection into memory the first time a page reads one. For most sites, that's fast and simple. On larger sites with thousands of entries, though, shipping all of that data with your server and keeping it in memory adds up quickly, especially when an on-demand page only needs a single entry.
+
+Astro 7.5 introduces `experimental.collectionStorageDrivers`, which lets you keep individual build-time collections in a storage driver, such as an SQLite database, instead of the bundled data store. Entries are read from the driver when a page asks for them and aren't kept in memory.
+
+Turn it on in your Astro configuration:
+
+```js title="astro.config.mjs" ins={4-6}
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  experimental: {
+    collectionStorageDrivers: true,
+  },
+});
+```
+
+Astro ships an official SQLite driver, `@astrojs/collection-storage-sqlite` (backed by `@libsql/client`), that works with both local SQLite files and remote libSQL databases such as Turso. Pass a `storage` option to `defineCollection()` for the collections you want to store externally; collections without `storage` stay bundled as before:
+
+```ts title="src/content.config.ts" ins={3,7}
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { sqlite } from '@astrojs/collection-storage-sqlite';
+
+const docs = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/docs' }),
+  storage: sqlite({ url: 'file:collections.db' }),
+});
+
+export const collections = { docs };
+```
+
+With this flag enabled, `getCollection()`, `getEntry()`, and `getEntries()` also accept a `content: false` option to omit `body` and `rendered`. This is especially useful in `getStaticPaths()`, where you often only need entry IDs or frontmatter data to list your routes:
+
+```astro title="src/pages/docs/[id].astro" ins="content: false"
+---
+import { getCollection, getEntry, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const docs = await getCollection({ name: 'docs', content: false });
+  return docs.map((doc) => ({ params: { id: doc.id } }));
+}
+
+const entry = await getEntry('docs', Astro.params.id);
+const { Content } = await render(entry);
+---
+
+<Content />
+```
+To learn more, see the [experimental collection storage drivers documentation](https://docs.astro.build/en/reference/experimental-flags/collection-storage-drivers/) or share feedback in the [enhanced content collections RFC](https://github.com/withastro/roadmap/pull/1459).
+
+## Experimental: Collection Metadata
+
+Reading a content collection requires knowing its name up front, like `getCollection('docs')`. That works well in your own project, where you control the names, but libraries and themes can't know what a user named their collections without extra configuration or hardcoded conventions.
+
+Astro 7.5 adds `experimental.collectionMetadata`, which lets runtime code, integrations, and Markdown plugins list a project's collections and recognize them by **descriptors**—JSON-serializable properties attached by a loader or in a collection's configuration.
+
+Enable the flag in your Astro configuration:
+
+```js title="astro.config.mjs" ins={4-6}
+import { defineConfig } from 'astro/config';
+
+export default defineConfig({
+  experimental: {
+    collectionMetadata: true,
+  },
+});
+```
+
+Attach descriptors in `defineCollection()` (or `defineLiveCollection()`), or directly on a custom `Loader` via `Loader.descriptors`:
+
+```ts title="src/content.config.ts" ins={6}
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const guides = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/guides' }),
+  descriptors: { myDocs: 'docs' },
+});
+
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/blog' }),
+});
+
+export const collections = { guides, blog };
+```
+
+Then call `getCollectionsMetadata()` from `astro:content` to list all configured collections (with their `name`, `type`, `loader`, and `descriptors`, without loading their entries) and filter for the ones you care about:
+
+```ts
+import { getCollection, getCollectionsMetadata } from 'astro:content';
+
+const docs = (await getCollectionsMetadata())
+  .filter((collection) => collection.type === 'build-time')
+  .filter((collection) => collection.descriptors.myDocs === 'docs');
+
+for (const { name } of docs) {
+  const entries = await getCollection(name);
+}
+```
+
+The flag also opens up collection metadata to integrations and Markdown plugins:
+
+- A new `astro:collections:resolved` integration hook, triggered before content collection loaders run, receives the metadata of your build-time collections as soon as Astro reads `src/content.config.ts`, letting integrations set up virtual modules or other wiring ahead of time.
+- The hook `astro:build:done` now receives `collections.metadata` and `collections.entries(name, { content })` so integrations can validate or process build-time collections without workarounds.
+- Sätteri plugins receive the entry's collection metadata on `ctx.data.astro.collection`, and remark and rehype plugins receive it on `file.data.astro.collection`, making it straightforward to target transformations at specific collections.
+
+To learn more, see the [experimental collection metadata documentation](https://docs.astro.build/en/reference/experimental-flags/collection-metadata/) or share feedback in the [enhanced content collections RFC](https://github.com/withastro/roadmap/pull/1459).
+
+## Other improvements
+
+For a complete list of bug fixes and smaller improvements, see [the full changelog](https://github.com/withastro/astro/blob/main/packages/astro/CHANGELOG.md).
+
+## Community
+
+The Astro core team is:
+
+<Mention name="alex" />, <Mention name="armand" />, <Mention name="chris" />,
+<Mention name="ema" />,
+<Mention name="erika" />, <Mention name="florian" />, <Mention name="fred" />,
+<Mention name="hideoo" />,
+<Mention name="luiz" />, <Mention name="matt" />, <Mention name="matthew" />,
+<Mention name="reuben" />,
+<Mention name="sarah" />, and <Mention name="yan" />.
+
+Special thanks to everyone who contributed to Astro 7.5 with code, docs, reviews, and testing, including:
+
+[Abderrahmane Messaadi](https://github.com/abd1rahmane), [Abhay Godavarthy](https://github.com/A-G0D), [Abhirup Pal](https://github.com/Abhirup-99), [Ajith Kumar P M](https://github.com/ajth-in), [Alex Dombroski](https://github.com/alexanderdombroski), [Alex Iglesias](https://github.com/alexiglesias93), [Alex Vandiver](https://github.com/alexmv), [Ali Smesseim](https://github.com/ali-vercel), [Anastasia Y.](https://github.com/nasty23-star), [Andrea Cappuccio](https://github.com/hood), [Andreas Deininger](https://github.com/deining), [Angel Marfil](https://github.com/angelmarfil), [Ankur Datta](https://github.com/ankur-arch), [asari](https://github.com/asari194617), [Barry Pollard](https://github.com/tunetheweb), [Bob](https://github.com/PRIMITIFA), [Brilliancoder](https://github.com/Brilliancoder), [Bryan Lundberg](https://github.com/bryanlundberg), [bulebrainbrand](https://github.com/bulebrainbrand), [Christopher Ehrlich](https://github.com/c-ehrlich), [Chrollo](https://github.com/ChrolloKyber), [Colin McDonnell](https://github.com/colinhacks), [Damian Mendoza](https://github.com/isdamian), [Daniel Mueller](https://github.com/danielmlr), [David Miotti](https://github.com/miottid), [Declan Rek](https://github.com/decrek), [Denis Scarabelli](https://github.com/DenisCDev), [dfedoryshchev](https://github.com/dfedoryshchev), [Dmitry Chusta](https://github.com/dachusta), [Edmund Hung](https://github.com/edmundhung), [Emmanuel Ruiz](https://github.com/ehnruiz), [Enes Kartal](https://github.com/EnesKartal), [Faris Basha TM](https://github.com/farisbasha), [Felix Schneider](https://github.com/trueberryless), [Francisco Reyes Perales](https://github.com/freyesperales), [Fuan200](https://github.com/Fuan200), [gehrig-netlify](https://github.com/gehrig-netlify), [Ibrahim Elkamali](https://github.com/Marve10s), [Jack Hanford](https://github.com/hanford), [James Conway](https://github.com/jamesconwaydev), [Jean-Cédric Huet](https://github.com/BiscuiTech), [Jeanphoo](https://github.com/phoojq), [jsparkdev](https://github.com/jsparkdev), [Karim Masmoudi](https://github.com/Kernel-Hunter), [kdelay](https://github.com/kdelay), [Khagani Mamedov](https://github.com/prkomb), [knj](https://github.com/jp-knj), [Koen Rijpstra](https://github.com/KoenRijpstra), [Konrad Szajna](https://github.com/iseraph-dev), [Luis](https://github.com/Llois41), [Marco Pasqualetti](https://github.com/marcalexiei), [Mehmet Dedeler](https://github.com/SameRainbows), [Miguel Galante](https://github.com/mgalante), [Minho Yoo](https://github.com/irontaek), [Miodrag Obradovic](https://github.com/Kjubikstronk), [mixto](https://github.com/mixto), [Muhammad Umer Aamir](https://github.com/umeraamir69), [natashamakarevich](https://github.com/nmakarevich-prog), [Niki](https://github.com/Niki-Jalali), [Nikolas Sapalidis](https://github.com/nikolas-sapa), [Ninuz Dellalb](https://github.com/ninuzdellalb), [ocavue](https://github.com/ocavue), [okxint](https://github.com/okxint), [OpenReceive](https://github.com/OpenReceive), [Ossaid](https://github.com/ossaidqadri), [paul valladares](https://github.com/dreyfus92), [Pimm "de Chinchilla" Hogeling](https://github.com/Pimm), [Praveen Kumar](https://github.com/praveen-kumary), [RakshanaP](https://github.com/RakshanaP), [Ryan Carniato](https://github.com/ryansolid), [saimonsays199128](https://github.com/saimonsays199128), [Sakku 🦉](https://github.com/Yusaku01), [Samuteg](https://github.com/Samuteg), [Sergi Florensa Rojo](https://github.com/Waximusglub), [Shinya Fujino](https://github.com/morinokami), [skezo](https://github.com/skezo), [Skytuhua](https://github.com/Skytuhua), [Sudeep Gowda](https://github.com/SudeepGowda55), [Superbot Helper](https://github.com/superbot-helper), [SwastikTripathi](https://github.com/SwastikTripathi), [Szymon Jędryczko](https://github.com/NetBr3ak), [tikisan_](https://github.com/tikipiya), [Tim L. White](https://github.com/cyface), [Tom Bennet](https://github.com/tombennet), [Toye](https://github.com/Toyenzo), [treestar84](https://github.com/treestar84), [ump45nose](https://github.com/ump45nose), [Umut A.](https://github.com/ydnmu), [Vaibhav Bajpai](https://github.com/VaibhavBajpaij), [Vikas Singhal](https://github.com/vikasprogrammer), [Waishnav](https://github.com/Waishnav), [Waleed Rostom 🐦‍⬛](https://github.com/wrostomMM), [Wataru Sato](https://github.com/awwa), [Wilmer Gulcochia](https://github.com/wigsdev), [Виктор Козловский](https://github.com/v1teka), and [김종한](https://github.com/jong-k)
+
+We hope you enjoy Astro 7.5. If you run into issues or want to share feedback, please join us on [Discord](https://astro.build/chat), post on [GitHub](https://github.com/withastro/astro/issues), or reach out on [Bluesky](https://bsky.app/profile/astro.build), [Twitter](https://twitter.com/astrodotbuild), and [Mastodon](https://m.webtoo.ls/@astro).
