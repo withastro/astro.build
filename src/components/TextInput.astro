@@ -10,12 +10,14 @@ const { type = 'text', class: className, ...attrs } = Astro.props;
 	<slot name="icon" />
 	<input
 		type={type}
-		class:list={['color-inherit bg-transparent focus-visible:outline-none', className]}
+		class:list={['color-inherit bg-transparent focus-visible:outline-hidden', className]}
 		{...attrs}
 	/>
 </div>
 
 <style>
+	@reference "../styles/tailwind.css";
+
 	div :global(svg) {
 		height: 0.875em;
 	}
