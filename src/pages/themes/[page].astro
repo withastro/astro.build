@@ -105,7 +105,7 @@ const themes = page.data;
 <MainLayout title="Themes" image={{ src: '/og/themes.jpg', alt: 'Explore the possibilities' }}>
 	<div class="relative bg-grid">
 		<div class="grid-container">
-			<h1 class="mx-auto pt-24 md:pt-32 lg:pt-40 w-full max-w-screen-xl text-center text-balance heading-3 sm:heading-2 lg:heading-1">
+			<h1 class="mx-auto pt-24 md:pt-32 lg:pt-40 w-full max-w-(--breakpoint-xl) text-center text-balance heading-3 sm:heading-2 lg:heading-1">
 				Jumpstart your next project with a theme
 			</h1>
 		</div>
@@ -129,7 +129,7 @@ const themes = page.data;
 				<h2 class="sr-only">Themes</h2>
 
 				<CardGridGroup>
-					<CardGrid class="sm:grid-cols-2 xl:grid-cols-3 w-full max-w-screen-xl">
+					<CardGrid class="sm:grid-cols-2 xl:grid-cols-3 w-full max-w-(--breakpoint-xl)">
 						{themes.map((theme) => (
 							<ThemeCard theme={theme} />
 						))}

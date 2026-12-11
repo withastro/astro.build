@@ -17,7 +17,7 @@ import sarah from '/src/data/authors/sarah.webp'
 
 Don’t miss the talks and panel discussions with members of the Astro core team:
 
-<ul class="flex flex-col !p-0">
+<ul class="flex flex-col p-0!">
 {[
 	{
 		image: erika,
@@ -46,8 +46,8 @@ Don’t miss the talks and panel discussions with members of the Astro core team
 		time: 'October 5, 3:30 PM PST',
 	},
 ].map(({ image, speaker, title, time, tagline }) => (
-	<li class="border border-astro-gray-500 bg-astro-gray-700 p-4 gap-4 shadow flex before:!hidden">
-		<div hidden class="flex-shrink-0 sm:block">
+	<li class="border border-astro-gray-500 bg-astro-gray-700 p-4 gap-4 shadow flex before:hidden!">
+		<div hidden class="shrink-0 sm:block">
 			<img src={image.src} alt="" class="rounded-full" width="64" height="64" />
 		</div>
 		<div class="flex flex-col gap-1.5">

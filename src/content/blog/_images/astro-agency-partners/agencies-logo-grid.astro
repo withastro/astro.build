@@ -13,9 +13,9 @@ const agencies = [
 ];
 ---
 
-<ul class="grid grid-cols-2 gap-2 !p-0">
+<ul class="grid grid-cols-2 gap-2 p-0!">
 	{agencies.map(({ image, name, id }) => (
-		<li class="before:!hidden">
+		<li class="before:hidden!">
 			<a href={`/agencies/${id}/`} class="rounded-lg">
 				<span class="sr-only">{name}</span>
 				<Image

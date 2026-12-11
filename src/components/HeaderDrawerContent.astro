@@ -95,7 +95,7 @@ type Nav = Array<Link | Group>;
 						>
 							<Icon name={link.icon} size="24" /> {link.label}{' '}
 							{link.badge && (
-								<span class="text-sm leading-none font-mono py-1 px-1.5 rounded bg-astro-blue/40 border border-astro-blue">
+								<span class="text-sm leading-none font-mono py-1 px-1.5 rounded-sm bg-astro-blue/40 border border-astro-blue">
 									{link.badge}
 								</span>
 							)}
@@ -108,7 +108,7 @@ type Nav = Array<Link | Group>;
 
 	<div class="flex flex-wrap justify-between gap-12 gap-y-6">
 		<SocialLinks links={siteInfo.socialLinks} />
-		<a href="https://docs.astro.build/" class="button button-primary flex-grow sm:max-w-sm">
+		<a href="https://docs.astro.build/" class="button button-primary grow sm:max-w-sm">
 			Read the docs
 		</a>
 	</div>

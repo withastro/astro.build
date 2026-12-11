@@ -85,14 +85,16 @@ const sectionPaddingY = 'py-12 sm:py-14 md:py-20 xl:py-24';
 		<div class:list={['grid-container relative  border-b border-astro-gray-500', sectionPaddingY]}>
 			<div class="bleed-full bg-grid absolute inset-0 mask-linear-gradient-to-b"></div>
 			<div class="relative flex flex-col items-center gap-6 text-center">
-				<h1 class="heading-2 mx-auto max-w-screen-lg md:heading-1">{pageData.hero.title}</h1>
+				<h1 class="heading-2 mx-auto max-w-(--breakpoint-lg) md:heading-1">
+					{pageData.hero.title}
+				</h1>
 				<p class="body text-astro-gray-200 md:body-large">{pageData.hero.tagline}</p>
 			</div>
 		</div>
 
 		<section
 			aria-labelledby="agencies"
-			class:list={['max-w-screen-lg mx-auto', sectionPaddingX, sectionPaddingY]}
+			class:list={['max-w-(--breakpoint-lg) mx-auto', sectionPaddingX, sectionPaddingY]}
 		>
 			<h2 class="sr-only" id="agencies">
 				{pageData.agencies.sectionLabel}
@@ -138,7 +140,7 @@ const sectionPaddingY = 'py-12 sm:py-14 md:py-20 xl:py-24';
 		<section
 			aria-labelledby="how-can-we-help"
 			class:list={[
-				'max-w-screen-xl mx-auto flex flex-col gap-16',
+				'max-w-(--breakpoint-xl) mx-auto flex flex-col gap-16',
 				sectionPaddingX,
 				sectionPaddingY,
 			]}
@@ -150,7 +152,7 @@ const sectionPaddingY = 'py-12 sm:py-14 md:py-20 xl:py-24';
 					set:html={pageData.helpSection.eyebrow}
 				/>
 				<p
-					class="max-w-screen-lg text-balance text-2xl font-light font-heading md:text-3xl xl:text-4xl md:leading-tight"
+					class="max-w-(--breakpoint-lg) text-balance text-2xl font-light font-heading md:text-3xl xl:text-4xl md:leading-tight"
 					set:html={pageData.helpSection.tagline}
 				/>
 			</div>
@@ -190,6 +192,6 @@ const sectionPaddingY = 'py-12 sm:py-14 md:py-20 xl:py-24';
 			/>
 		))}
 		{/* Glow for the footer section */}
-		<div class="absolute left-1/2 -translate-x-1/2 bottom-0 translate-y-2/3 z-blur h-[960px] w-[200vw] max-w-screen-xl bg-orange-yellow-gradient opacity-80 mask-radial-gradient"></div>
+		<div class="absolute left-1/2 -translate-x-1/2 bottom-0 translate-y-2/3 z-blur h-[960px] w-[200vw] max-w-(--breakpoint-xl) bg-orange-yellow-gradient opacity-80 mask-radial-gradient"></div>
 	</div>
 </MainLayout>
