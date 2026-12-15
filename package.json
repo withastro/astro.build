@@ -8,7 +8,7 @@
 		"start": "MINIFLARE_WORKERD_V8_FLAGS=--no-maglev astro dev",
 		"build": "astro build",
 		"preview": "astro preview",
-		"deploy": "wrangler deploy",
+		"deploy": "cf deploy",
 		"lint": "biome lint",
 		"format": "pnpm run format:code && pnpm run format:imports",
 		"format:code": "biome format --write && prettier -w \"**/*.astro\" --ignore-unknown --cache",
@@ -36,6 +36,7 @@
 		"astro-embed": "^0.14.0",
 		"astro-expressive-code": "^0.44.4",
 		"astro-icon": "^1.2.0",
+		"cf": "^1.1.0",
 		"chart.js": "4.4.8",
 		"date-fns": "^4.4.0",
 		"prettier": "^3.10.2",
@@ -55,7 +56,6 @@
 		"mdast-util-to-string": "^4.0.0",
 		"p-limit": "^7.3.3",
 		"p-retry": "^9.0.0",
-		"wrangler": "^4.173.1",
 		"yaml": "^2.9.1"
 	},
 	"packageManager": "pnpm@11.29.1"
