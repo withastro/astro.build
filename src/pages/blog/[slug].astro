@@ -71,7 +71,7 @@ const structuredData = {
 	image={socialImage && { src: socialImage.src, alt: data.title }}
 >
 	{coverImage ? (
-		<div class="mx-auto w-full max-w-screen-lg md:-mb-10 lg:-mb-12 xl:-mb-16">
+		<div class="mx-auto w-full max-w-(--breakpoint-lg) md:-mb-10 lg:-mb-12 xl:-mb-16">
 			<Image
 				src={coverImage}
 				widths={[766, 1500]}
@@ -90,7 +90,7 @@ const structuredData = {
 		/>
 	)}
 
-	<div class="grid-container overflow-visible relative mx-auto max-w-screen-lg md:z-10">
+	<div class="grid-container overflow-visible relative mx-auto max-w-(--breakpoint-lg) md:z-10">
 		<div class="mx-auto w-fit max-w-full bg-black py-8 md:px-10 md:py-12 lg:p-12 lg:py-16 xl:p-16 xl:py-20">
 			<header class="mx-auto w-full max-w-prose text-center">
 				<time class="code text-astro-gray-200" datetime={data.publishDate.toISOString()}>

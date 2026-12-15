@@ -1,42 +1,107 @@
+@import 'tailwindcss';
 @import './prose.css';
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
-@layer components {
-	.button {
-		@apply font-sans inline-flex h-14 items-center justify-center gap-4 rounded-full border border-astro-gray-100 px-10 text-center text-base font-medium leading-none tracking-wide text-white no-underline transition hover:bg-white/10;
-	}
+@source not inline('container');
 
-	.button.button-primary {
-		@apply border-none bg-blue-purple-gradient text-white hover:bg-blue-purple-gradient hover:brightness-75;
-	}
+@custom-variant hocus (&:where(:hover, :focus-visible, :has(:focus-visible), .in-viewport));
 
-	.button.button-white {
-		@apply border-none bg-astro-gray-100 text-astro-gray-700 hover:brightness-75;
-	}
+@theme {
+	--font-*: initial;
+	--default-font-family:
+		ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+		'Noto Color Emoji';
+	--default-mono-font-family:
+		ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+		monospace;
 
-	.button.button-sm {
-		@apply h-10 gap-2 px-6 text-sm tracking-wide;
-	}
-	.button.button-xs {
-		@apply h-6 gap-2 px-3 text-xs tracking-wide;
+	--color-black: #0d0f14;
+	/* TODO: replace with brand off-white color */
+	--color-white: #ffffff;
+
+	--color-astro-gray-100: #f2f6fa;
+	--color-astro-gray-200: #bfc1c9;
+	--color-astro-gray-300: #858b98;
+	--color-astro-gray-400: #545864;
+	--color-astro-gray-500: #343841;
+	--color-astro-gray-600: #23262d;
+	--color-astro-gray-700: #17191e;
+
+	--color-astro-dark-100: #858b98;
+	--color-astro-dark-300: #343841;
+	--color-astro-dark-400: #18191e;
+	--color-astro-dark-500: #4b4b4b;
+	--color-astro-dark-600: #2c2c2c;
+	--color-astro-dark-700: #11172a;
+	--color-astro-dark-800: #0c0f19;
+	--color-astro-dark-900: #060913;
+
+	--color-astro-blue: #3245ff;
+	--color-astro-purple: #bc52ee;
+	--color-astro-purple-dark: #3f224d;
+	--color-astro-red: #d83333;
+	--color-astro-pink: #f041ff;
+	--color-astro-pink-light: #e8c4f9;
+	--color-astro-orange: #f8e42e;
+	--color-astro-yellow: #ff7d54;
+	--color-astro-hover: #e8c4f9;
+	--color-astro-green: #4af2c8;
+
+	--shadow-xs:
+		0px 1px 1px rgba(24, 24, 27, 0.06), 0px 0px 0px rgba(24, 24, 27, 0.08),
+		0px 0px 0px rgba(24, 24, 27, 0.08);
+	--shadow-sm:
+		0px 2px 1px rgba(24, 24, 27, 0.01), 0px 1px 1px rgba(24, 24, 27, 0.05), 0px 1px 1px
+		rgba(24, 24, 27, 0.09), 0px 0px 0px rgba(24, 24, 27, 0.1), 0px 0px 0px rgba(24, 24, 27, 0.1);
+	--shadow-md:
+		0px 5px 2px rgba(24, 24, 27, 0.03), 0px 3px 2px rgba(24, 24, 27, 0.1), 0px 1px 1px
+		rgba(24, 24, 27, 0.17), 0px 0px 1px rgba(24, 24, 27, 0.2), 0px 0px 0px rgba(24, 24, 27, 0.2);
+	--shadow-lg:
+		0px 25px 7px rgba(24, 24, 27, 0.01), 0px 16px 6px rgba(24, 24, 27, 0.04), 0px 9px 5px
+		rgba(24, 24, 27, 0.15), 0px 4px 4px rgba(24, 24, 27, 0.26), 0px 1px 2px rgba(24, 24, 27, 0.29),
+		0px 0px 0px rgba(24, 24, 27, 0.3);
+
+	--height-header: 5rem;
+	--leading-prose: 1.8125;
+	--max-width-prose: 768px;
+	--z-index-blur: -1;
+	--z-index-grid: -2;
+
+	--animate-float: float 6s ease-in-out infinite;
+
+	@keyframes float {
+		0%,
+		100% {
+			transform: translate3d(0px, -8px, 0);
+		}
+		50% {
+			transform: translate3d(0px, 8px, 0);
+		}
 	}
 }
 
-@layer utilities {
-	/* Hide scrollbar for Chrome, Safari and Opera */
-	.no-scrollbar::-webkit-scrollbar {
-		display: none;
+/*
+ * Tailwind CSS v4 changed a few defaults. These styles keep the v3 behavior the site was designed
+ * with: https://tailwindcss.com/docs/upgrade-guide#changes-from-v3
+ */
+@layer base {
+	*,
+	::after,
+	::before,
+	::backdrop,
+	::file-selector-button {
+		border-color: var(--color-gray-200, currentColor);
 	}
-	/* Hide scrollbar for IE, Edge and Firefox */
-	.no-scrollbar {
-		-ms-overflow-style: none; /* IE and Edge */
-		scrollbar-width: none; /* Firefox */
-	}
-}
 
-@layer typography {
+	input::placeholder,
+	textarea::placeholder {
+		color: var(--color-gray-400);
+	}
+
+	button:not(:disabled),
+	[role='button']:not(:disabled) {
+		cursor: pointer;
+	}
+
 	:root {
 		--sans-weight-normal: 200;
 		--sans-weight-bold: 600;
@@ -71,36 +136,307 @@
 		--heading-liga: 'liga' on;
 		--heading-calt: 'calt' on;
 	}
+}
 
-	.font-italic {
-		--mono-style: var(--mono-style-italic);
-		--heading-style: var(--mono-style-normal);
+@layer components {
+	i,
+	em {
+		@apply font-italic;
+		font-synthesis: none;
 	}
 
-	.font-strong {
-		--sans-weight: var(--sans-weight-bold);
-		--heading-weight: var(--heading-weight-bold);
+	b,
+	strong {
+		@apply font-strong;
+		font-synthesis: none;
+		font-weight: 700;
 	}
 
-	.font-sans {
-		font-family: Inter, inter-fallback, system-ui, sans-serif;
-		font-variation-settings: var(--sans-wght);
+	:focus-visible {
+		@apply outline-astro-pink-light outline-offset-2;
+	}
+
+	.container {
+		@apply mx-auto w-full max-w-(--breakpoint-xl) px-4 md:px-8;
+	}
+
+	.button {
+		@apply font-sans inline-flex h-14 items-center justify-center gap-4 rounded-full border border-astro-gray-100 px-10 text-center text-base font-medium leading-none tracking-wide text-white no-underline transition hover:bg-white/10;
+	}
+
+	.button.button-primary {
+		@apply border-none bg-blue-purple-gradient text-white hover:bg-blue-purple-gradient hover:brightness-75;
+	}
+
+	.button.button-white {
+		@apply border-none bg-astro-gray-100 text-astro-gray-700 hover:brightness-75;
+	}
+
+	.button.button-sm {
+		@apply h-10 gap-2 px-6 text-sm tracking-wide;
+	}
+
+	.button.button-xs {
+		@apply h-6 gap-2 px-3 text-xs tracking-wide;
+	}
+}
+
+@layer utilities {
+	.db .heading {
+		@apply font-heading;
 		font-feature-settings:
-			var(--sans-case), var(--sans-ss03), var(--sans-cpsp), var(--sans-cv03), var(--cv04),
-			var(--cv05), var(--cv06);
+			'salt' on,
+			'ss06' on,
+			'ss11' on,
+			'cv09' on,
+			'liga' on,
+			'calt' on;
+		font-variation-settings:
+			'wght' 475,
+			'wdth' 490;
+	}
+}
+
+@utility font-italic {
+	--mono-style: var(--mono-style-italic);
+	--heading-style: var(--mono-style-normal);
+}
+
+@utility font-strong {
+	--sans-weight: var(--sans-weight-bold);
+	--heading-weight: var(--heading-weight-bold);
+}
+
+@utility font-sans {
+	font-family: Inter, inter-fallback, system-ui, sans-serif;
+	font-variation-settings: var(--sans-wght);
+	font-feature-settings:
+		var(--sans-case), var(--sans-ss03), var(--sans-cpsp), var(--sans-cv03), var(--cv04),
+		var(--cv05), var(--cv06);
+}
+
+@utility font-mono {
+	font-family: MDIO, md-io-fallback, monospace;
+	font-variation-settings: var(--mono-ital);
+	font-feature-settings: var(--mono-calt), var(--mono-zero);
+}
+
+@utility font-heading {
+	font-family: Obviously, obviously-fallback, system-ui, sans-serif;
+	font-variation-settings: var(--heading-wdth), var(--heading-wght), var(--heading-slnt);
+	font-feature-settings:
+		var(--heading-salt), var(--heading-ss06), var(--heading-ss11), var(--heading-cv09),
+		var(--heading-liga), var(--heading-calt);
+}
+
+@utility heading-1 {
+	@apply font-heading text-5xl leading-tight;
+	font-weight: var(--heading-weight-normal);
+}
+
+@utility heading-2 {
+	@apply font-heading text-4xl leading-tight;
+	font-weight: var(--heading-weight-normal);
+}
+
+@utility heading-3 {
+	@apply font-heading text-2xl leading-tight;
+	font-weight: var(--heading-weight-normal);
+}
+
+@utility heading-4 {
+	@apply font-heading text-xl leading-tight;
+	font-weight: var(--heading-weight-normal);
+}
+
+@utility heading-5 {
+	@apply font-heading text-lg leading-tight;
+	font-weight: var(--heading-weight-normal);
+}
+
+@utility body {
+	@apply font-sans text-base;
+	--sans-wght: '300';
+	font-weight: 300;
+	-webkit-font-smoothing: subpixel-antialiased;
+}
+
+@utility body-large {
+	@apply font-sans text-lg leading-normal;
+	--sans-wght: '200';
+	font-weight: 200;
+	-webkit-font-smoothing: subpixel-antialiased;
+}
+
+@utility code {
+	@apply font-mono font-light;
+}
+
+@utility link {
+	@apply font-light text-astro-gray-200 transition-colors duration-300 ease-out hover:text-white;
+}
+
+@utility link-underline {
+	@apply link border-b border-astro-gray-100 hover:border-astro-gray-300;
+}
+
+@utility input {
+	@apply rounded-lg border border-astro-gray-500 bg-astro-gray-600 p-3 leading-none shadow-inner;
+}
+
+@utility input-textarea {
+	@apply py-2 leading-normal;
+}
+
+@utility landing-section {
+	@apply flex flex-col items-center justify-center overflow-visible text-center;
+}
+
+@utility panel {
+	@apply border border-astro-gray-500 bg-astro-gray-600 shadow-xl;
+}
+
+@utility accordion {
+	&::-webkit-details-marker {
+		display: none;
+	}
+}
+
+@utility bg-grid {
+	background-size: 100px 100px;
+	z-index: var(--z-index-grid);
+	background-image: url('/assets/bg-grid.png');
+	background-position-y: -9px;
+	mask-image: linear-gradient(to bottom, transparent, 10%, white, 90%, transparent);
+}
+
+@utility grid-container {
+	display: grid;
+	grid-template-columns:
+		1fr min(var(--container-width, 1280px), calc(100% - (2 * var(--container-gutter-size, 24px))))
+		1fr;
+	column-gap: var(--container-gutter-size, 24px);
+	overflow: clip;
+	width: 100%;
+	row-gap: --spacing(24);
+	padding-bottom: --spacing(24);
+
+	@variant md {
+		row-gap: --spacing(32);
+		padding-bottom: --spacing(32);
 	}
 
-	.font-mono {
-		font-family: MDIO, md-io-fallback, monospace;
-		font-variation-settings: var(--mono-ital);
-		font-feature-settings: var(--mono-calt), var(--mono-zero);
+	@variant lg {
+		row-gap: --spacing(40);
+		padding-bottom: --spacing(40);
 	}
 
-	.font-heading {
-		font-family: Obviously, obviously-fallback, system-ui, sans-serif;
-		font-variation-settings: var(--heading-wdth), var(--heading-wght), var(--heading-slnt);
-		font-feature-settings:
-			var(--heading-salt), var(--heading-ss06), var(--heading-ss11), var(--heading-cv09),
-			var(--heading-liga), var(--heading-calt);
+	/* center all children by default */
+	& > * {
+		grid-column: 2;
 	}
+
+	/* allows content to bleed edge to edge */
+	& > .bleed-full {
+		grid-column: 1 / -1;
+	}
+
+	/* allows content to bleed to starting edge */
+	& > .bleed-start {
+		grid-column: 1 / 3;
+	}
+
+	/* allows content to bleed to ending edge */
+	& > .bleed-end {
+		grid-column: 2 / -1;
+	}
+
+	& > .bleed-none {
+		/* biome-ignore lint/complexity/noImportantStyles: overrides the placement of nested grid utilities */
+		grid-column: 2 !important;
+	}
+}
+
+@utility bg-blue-purple-gradient {
+	background-image: linear-gradient(83.21deg, #3245ff 0%, #b845ed 100%);
+}
+
+@utility bg-blue-green-gradient {
+	background-image: linear-gradient(247.23deg, #4af2c8 0%, #2f4cb3 100%);
+}
+
+@utility bg-red-pink-gradient {
+	background-image: linear-gradient(66.77deg, #d83333 0%, #f041ff 100%);
+}
+
+@utility bg-orange-yellow-gradient {
+	background-image: linear-gradient(266.93deg, #f8e42e 0%, #ff7d54 100%);
+}
+
+/* adds a `s-*` utility to apply the same width and height */
+@utility s-* {
+	width: --spacing(--value(number));
+	width: --value([length], [percentage]);
+	height: --spacing(--value(number));
+	height: --value([length], [percentage]);
+}
+
+/* adds `fluid-cols-*`, `fluid-cols-fit`, and `fluid-cols-fill` utilities */
+@utility fluid-cols-* {
+	grid-template-columns: repeat(
+			var(--fluid-cols-repeat, auto-fill),
+			minmax(--spacing(--value(number)), 1fr)
+		);
+	grid-template-columns: repeat(
+			var(--fluid-cols-repeat, auto-fill),
+			minmax(calc(--value(ratio) * 100%), 1fr)
+		);
+	grid-template-columns: repeat(
+			var(--fluid-cols-repeat, auto-fill),
+			minmax(--value([length], [percentage]), 1fr)
+		);
+}
+
+@utility fluid-cols-fit {
+	--fluid-cols-repeat: auto-fit;
+}
+
+@utility fluid-cols-fill {
+	--fluid-cols-repeat: auto-fill;
+}
+
+@utility no-scrollbar {
+	/* Hide scrollbar for IE, Edge and Firefox */
+	-ms-overflow-style: none; /* IE and Edge */
+	scrollbar-width: none; /* Firefox */
+
+	/* Hide scrollbar for Chrome, Safari and Opera */
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+@utility mask-radial-gradient {
+	mask-image: radial-gradient(
+		rgba(0, 0, 0, 0.8) 0%,
+		rgba(0, 0, 0, 0.79) 5.64%,
+		rgba(0, 0, 0, 0.761) 10.6%,
+		rgba(0, 0, 0, 0.717) 14.9%,
+		rgba(0, 0, 0, 0.66) 18.7%,
+		rgba(0, 0, 0, 0.593) 22.2%,
+		rgba(0, 0, 0, 0.518) 25.4%,
+		rgba(0, 0, 0, 0.44) 28.5%,
+		rgba(0, 0, 0, 0.36) 31.5%,
+		rgba(0, 0, 0, 0.282) 34.6%,
+		rgba(0, 0, 0, 0.207) 37.8%,
+		rgba(0, 0, 0, 0.14) 41.3%,
+		rgba(0, 0, 0, 0.083) 45.1%,
+		rgba(0, 0, 0, 0.039) 49.4%,
+		rgba(0, 0, 0, 0.01) 54.36%,
+		rgba(0, 0, 0, 0) 60%
+	);
+}
+
+@utility mask-linear-gradient-to-b {
+	mask-image: linear-gradient(to bottom, white 0%, white 33%, transparent 90%);
 }

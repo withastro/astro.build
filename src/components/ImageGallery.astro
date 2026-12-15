@@ -19,11 +19,11 @@ const { images, class: className, ...attrs } = Astro.props;
 		<ul
 			id="gallery"
 			tabindex="0"
-			class="flex aspect-video h-full w-full flex-shrink-0 snap-x snap-mandatory scroll-p-0 overflow-y-hidden overflow-x-scroll"
+			class="flex aspect-video h-full w-full shrink-0 snap-x snap-mandatory scroll-p-0 overflow-y-hidden overflow-x-scroll"
 		>
 			{images.map((image, i) => (
 				<li
-					class="relative flex w-full flex-shrink-0 snap-start snap-always items-center justify-center"
+					class="relative flex w-full shrink-0 snap-start snap-always items-center justify-center"
 					id={`gallery-${i + 1}`}
 				>
 					<Image
@@ -89,6 +89,8 @@ const { images, class: className, ...attrs } = Astro.props;
 </image-gallery>
 
 <style>
+	@reference "../styles/tailwind.css";
+
 	image-gallery [aria-current='false']:empty,
 	image-gallery [aria-current='false'] img {
 		@apply opacity-50;

@@ -48,9 +48,9 @@ const sites = (
 ---
 
 {sites.length > 0 ? (
-	<ul class="grid gap-5 !p-0 md:grid-flow-row-dense md:grid-cols-2 lg:-mx-16 lg:!mb-16 lg:!mt-8 lg:grid-cols-3 xl:-mx-32 [&_a]:!text-white">
+	<ul class="grid gap-5 p-0! md:grid-flow-row-dense md:grid-cols-2 lg:-mx-16 lg:mb-16! lg:mt-8! lg:grid-cols-3 xl:-mx-32 [&_a]:text-white!">
 		{sites.map((site) => (
-			<li class="before:!hidden">
+			<li class="before:hidden!">
 				<ShowcaseCard {site} />
 			</li>
 		))}

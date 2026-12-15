@@ -28,7 +28,9 @@ const allPages = [...Array(page.lastPage).keys()].map((num) => {
 	<div class="lg:py-18 grid-container relative py-12 sm:py-14 md:py-16 xl:py-20">
 		<div class="bleed-full bg-grid absolute inset-0"></div>
 		<div class="relative flex flex-col items-center gap-6 text-center">
-			<h1 class="heading-3 mx-auto max-w-screen-lg sm:heading-2 lg:heading-1">Case studies</h1>
+			<h1 class="heading-3 mx-auto max-w-(--breakpoint-lg) sm:heading-2 lg:heading-1">
+				Case studies
+			</h1>
 			<p class="body text-astro-gray-200 md:body-large text-balance">
 				Discover how Astro helps developers deliver the results they need.
 			</p>
@@ -37,7 +39,7 @@ const allPages = [...Array(page.lastPage).keys()].map((num) => {
 
 	<div class="border-t border-astro-gray-500">
 		<div class="flex flex-col items-center gap-20 px-4 py-8 lg:px-8 lg:p-12 xl:p-20">
-			<ul class="grid grid-cols-1 max-w-screen-md lg:max-w-screen-xl gap-4 md:gap-6 lg:grid-cols-2 lg:gap-8">
+			<ul class="grid grid-cols-1 max-w-(--breakpoint-md) lg:max-w-(--breakpoint-xl) gap-4 md:gap-6 lg:grid-cols-2 lg:gap-8">
 				{page.data.map((post, index) => (
 					<li>
 						<CaseStudyCard post={post} imageLoading={index < 2 ? 'eager' : 'lazy'} />

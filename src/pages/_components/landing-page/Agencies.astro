@@ -8,7 +8,7 @@ const agencies = (await getCollection('agencies')).sort(() => (Math.random() > 0
 ---
 
 <section class="mt-20 md:mt-24 lg:mt-28 xl:mt-36 relative space-y-12">
-	<div class="w-full max-w-screen-xl mx-auto px-4 sm:px-8">
+	<div class="w-full max-w-(--breakpoint-xl) mx-auto px-4 sm:px-8">
 		<SectionCopy
 			label="Astro Partner Agencies"
 			title="Get professional Astro support"
@@ -20,7 +20,7 @@ const agencies = (await getCollection('agencies')).sort(() => (Math.random() > 0
 		</SectionCopy>
 	</div>
 
-	<div class:list={['w-full max-w-screen-xl mx-auto px-4 sm:px-8', 'relative']}>
+	<div class:list={['w-full max-w-(--breakpoint-xl) mx-auto px-4 sm:px-8', 'relative']}>
 		<ul
 			class:list={[
 				'grid fluid-cols-40 gap-2',

@@ -69,7 +69,7 @@ import { Icon } from 'astro-icon/components';
 import StripWidth from '../../pages/_components/landing-page/StripWidth.astro';
 
 export const Sponsor = (sponsor) => (
-	<li class="!p-0 !m-0 max-w-full flex-grow flex before:!hidden basis-full lg:basis-auto">
+	<li class="p-0! m-0! max-w-full grow flex before:hidden! basis-full lg:basis-auto">
 		<a
 			href={sponsor.href}
 			class="text-white w-full grid place-content-center px-6 py-12 bg-astro-gray-300/5 border-astro-gray-300/20 hocus:bg-astro-gray-300/15 transition-colors duration-300 border rounded-2xl"
@@ -88,7 +88,7 @@ export const Sponsor = (sponsor) => (
 );
 
 export const SmallSponsor = (sponsor) => (
-	<li class="!p-0 !m-0 max-w-full flex-grow flex before:!hidden text-sm sm:text-lg">
+	<li class="p-0! m-0! max-w-full grow flex before:hidden! text-sm sm:text-lg">
 		<a
 			class="w-full flex place-content-center place-items-center h-14 p-3 sm:h-20 sm:p-4 sm:py-6 text-nowrap bg-astro-gray-300/5 border-astro-gray-300/20 hocus:bg-astro-gray-300/15 transition-colors duration-300 border rounded-2xl text-white font-medium leading-none no-underline"
 			href={sponsor.href}
@@ -109,7 +109,7 @@ export const SmallSponsor = (sponsor) => (
 	</li>
 );
 
-<ul class="flex flex-wrap gap-1 !p-0">
+<ul class="flex flex-wrap gap-1 p-0!">
 	<Sponsor
 		label="Netlify"
 		src="sponsors/netlify"

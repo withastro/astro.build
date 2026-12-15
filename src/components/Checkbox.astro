@@ -17,13 +17,15 @@ const { id, name, label, class: className, ...attrs } = Astro.props;
 		id={id}
 		name={name}
 		type="checkbox"
-		class="h-0 w-0 cursor-pointer appearance-none outline-none"
+		class="h-0 w-0 cursor-pointer appearance-none outline-hidden"
 		{...attrs}
 	/>
 	<span>{label}</span>
 </label>
 
 <style>
+	@reference "../styles/tailwind.css";
+
 	input::before {
 		@apply absolute left-0 top-1/2 block h-4 w-4 -translate-y-1/2 rounded-[4px] border border-astro-gray-500;
 		content: '';

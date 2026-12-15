@@ -44,7 +44,7 @@ const seo = {
 		<div class:list={['grid-container relative', sectionPaddingY]}>
 			<div class="bleed-full bg-grid absolute inset-0 mask-linear-gradient-to-b"></div>
 			<div class="relative flex flex-col items-center gap-6 text-center">
-				<h1 class="heading-2 mx-auto max-w-screen-lg md:heading-1">{data.name}</h1>
+				<h1 class="heading-2 mx-auto max-w-(--breakpoint-lg) md:heading-1">{data.name}</h1>
 				<div class="flex flex-wrap justify-center items-center gap-x-9 gap-y-3 body text-astro-gray-200 md:body-large">
 					<p>Astro Partner Agency</p>
 					<p class="flex items-center gap-2">
@@ -58,7 +58,7 @@ const seo = {
 		<div
 			class:list={[
 				sectionPaddingX,
-				'flex flex-col gap-6 md:gap-12 md:grid md:grid-cols-2 max-w-screen-xl mx-auto items-start',
+				'flex flex-col gap-6 md:gap-12 md:grid md:grid-cols-2 max-w-(--breakpoint-xl) mx-auto items-start',
 			]}
 		>
 			<div
@@ -99,7 +99,7 @@ const seo = {
 		<div class:list={['flex flex-col gap-24 md:gap-36', sectionPaddingY]}>
 			<section
 				aria-labelledby="agency-about"
-				class:list={['max-w-screen-md mx-auto', 'flex flex-col gap-4', sectionPaddingX, ,]}
+				class:list={['max-w-(--breakpoint-md) mx-auto', 'flex flex-col gap-4', sectionPaddingX, ,]}
 			>
 				<h2 id="agency-about" class="heading-3 md:heading-2">
 					About {data.name}
@@ -143,6 +143,6 @@ const seo = {
 			/>
 		))}
 		{/* Glow for the footer section */}
-		<div class="absolute left-1/2 -translate-x-1/2 bottom-0 translate-y-2/3 z-blur h-[960px] w-[200vw] max-w-screen-xl bg-orange-yellow-gradient opacity-80 mask-radial-gradient"></div>
+		<div class="absolute left-1/2 -translate-x-1/2 bottom-0 translate-y-2/3 z-blur h-[960px] w-[200vw] max-w-(--breakpoint-xl) bg-orange-yellow-gradient opacity-80 mask-radial-gradient"></div>
 	</div>
 </MainLayout>

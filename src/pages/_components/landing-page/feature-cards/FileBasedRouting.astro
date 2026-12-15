@@ -21,7 +21,7 @@ import FeatureCard from './FeatureCard.astro';
 		{/* Card */}
 		<div class="w-56 mx-auto perspective">
 			{/* File tree */}
-			<ul class="transition duration-1000 text-sm text-astro-gray-200 antialiased leading-prose pl-2 pt-1.5 pb-20 rounded-lg border border-white/20 bg-clip-padding bg-gradient-to-tr from-[#1D2025] to-[#2D3039] shadow-md mask-linear-gradient-to-b">
+			<ul class="transition duration-1000 text-sm text-astro-gray-200 antialiased leading-prose pl-2 pt-1.5 pb-20 rounded-lg border border-white/20 bg-clip-padding bg-linear-to-tr from-[#1D2025] to-[#2D3039] shadow-md mask-linear-gradient-to-b">
 				<li data-file-tree class="grayscale group-hocus:grayscale-0 transition duration-1000">
 					<span class="flex gap-1 items-center">
 						<Icon name="chevron" size="10px" class="m-1" /> pages
@@ -79,11 +79,13 @@ import FeatureCard from './FeatureCard.astro';
 				</li>
 			</ul>
 		</div>
-		<div class="absolute pointer-events-none inset-0 bg-gradient-to-b from-transparent via-transparent to-astro-dark-800"></div>
+		<div class="absolute pointer-events-none inset-0 bg-linear-to-b from-transparent via-transparent to-astro-dark-800"></div>
 	</div>
 </FeatureCard>
 
 <style>
+	@reference "../../../../styles/tailwind.css";
+
 	.perspective {
 		perspective: 500px;
 		transform-style: preserve-3d;

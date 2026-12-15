@@ -3,7 +3,7 @@
 import cloudflare from '@astrojs/cloudflare';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import tailwind from '@astrojs/tailwind';
+import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, sessionDrivers } from 'astro/config';
 import astroExpressiveCode from 'astro-expressive-code';
 import icon from 'astro-icon';
@@ -25,9 +25,6 @@ export default defineConfig({
 	site: PREVIEW_SITE || 'https://astro.build',
 	prefetch: true,
 	integrations: [
-		tailwind({
-			applyBaseStyles: false,
-		}),
 		astroExpressiveCode({
 			themes: [houston],
 			shiki: { engine: 'javascript' },
@@ -62,6 +59,7 @@ export default defineConfig({
 		domains: ['v1.screenshot.11ty.dev', 'storage.googleapis.com', 'avatars.githubusercontent.com'],
 	},
 	vite: {
+		plugins: [tailwindcss()],
 		ssr: {
 			noExternal: ['smartypants'],
 		},
