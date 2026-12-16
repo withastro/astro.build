@@ -821,6 +821,8 @@ const scraper = new ShowcaseScraper({
 		// 2026-12-04
 		'https://motivationfourzero.com',
 		'https://www.goldlinedc.nl',
+		// 2026-12-16
+		'http://shipfolio.io', // HTTP version already tracked with HTTPS
 	],
 });
 await scraper.run();
