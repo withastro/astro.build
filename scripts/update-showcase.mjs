@@ -771,6 +771,8 @@ const scraper = new ShowcaseScraper({
 		'https://x7md.net',
 		'https://yuxxeun.now.sh',
 		'https://zawody.agilix.dog',
+		// 2026-12-18 - moved to a new domain; url: field updated
+		'https://bitcoin-institute.pages.dev',
 		// Migrated away from Astro - 2026/07/17
 		'https://farrosfr.com',
 		'https://ffbloggen.nl/',
