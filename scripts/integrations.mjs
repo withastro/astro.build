@@ -37,7 +37,7 @@ export const blocklist = integrations.blocklist;
  * Gets the overridden integration properties for an npm package, or undefined if not found.
  *
  * @param {string} packageName Name of the NPM package
- * @returns {undefined | { image?: string; description?: string; repoUrl?: string; homepageUrl?: string; categories?: string[] }}
+ * @returns {undefined | { image?: string; description?: string; repoUrl?: string; homepageUrl?: string; categories?: string[]; downloadFactor?: number }}
  */
 export function getOverrides(packageName) {
 	return packageName in integrations.overrides
