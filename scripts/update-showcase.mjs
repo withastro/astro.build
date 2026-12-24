@@ -823,6 +823,8 @@ const scraper = new ShowcaseScraper({
 		'https://www.goldlinedc.nl',
 		// 2026-12-16
 		'http://shipfolio.io', // HTTP version already tracked with HTTPS
+		// 2026-12-24
+		'http://www.mathsws.com', // HTTP version already tracked with HTTPS
 	],
 });
 await scraper.run();
