@@ -5,18 +5,13 @@ import type { MapKeys } from './types.ts';
 interface IntegrationOptions {
 	search?: string | null;
 	categories?: MapKeys<typeof IntegrationCategories> | null;
-	toolbar?: boolean;
 }
 
 export async function getFilteredIntegrations(options: IntegrationOptions = {}) {
-	const { categories: selectedCategories = [], toolbar = false, search } = options;
+	const { categories: selectedCategories = [], search } = options;
 	// escape regex syntax so search terms like `c++` or `(` match literally instead of throwing
 	const searchRegex = search && new RegExp(search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
 	function integrationsFilter(integration: CollectionEntry<'integrations'>) {
-		// Overlay doesn't support categories or search (for now)
-		if (toolbar) {
-			return integration.data.toolbar !== undefined;
-		}
 		// if at least one category filter is applied, hide integrations that don't match
 		if (selectedCategories && selectedCategories.length > 0) {
 			if (

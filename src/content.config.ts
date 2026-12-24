@@ -105,7 +105,7 @@ export const collections = {
 	}),
 	integrations: defineCollection({
 		loader: file('./src/content/integrations.json'),
-		schema: z.object({
+		schema: z.strictObject({
 			id: z.string().describe('Name of the package as it is published to NPM'),
 			description: z.string().optional(),
 			image: z.string().optional(),
