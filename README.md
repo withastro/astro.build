@@ -36,19 +36,18 @@ Cloudflare Workers has a 25 MB per-file size limit for static assets. Files that
 
 To upload a new large asset (requires access to the Cloudflare account):
 
-1. Install [Wrangler](https://developers.cloudflare.com/workers/wrangler/) and log in if you haven't already:
+1. Log in to Cloudflare if you haven't already:
    ```sh
-   pnpm add -g wrangler
-   wrangler login
+   pnpm cf login
    ```
 
 2. Upload the file to the `site-assets` R2 bucket:
    ```sh
-   wrangler r2 object put site-assets/<path> --file <local-file> --content-type <mime-type>
+   pnpm cf r2 objects put site-assets/<path> --file <local-file> --content-type <mime-type>
    ```
    For example:
    ```sh
-   wrangler r2 object put site-assets/blog/launch-video.mp4 --file ./launch-video.mp4 --content-type video/mp4
+   pnpm cf r2 objects put site-assets/blog/launch-video.mp4 --file ./launch-video.mp4 --content-type video/mp4
    ```
 
 3. Reference the file using `https://site-assets.astro.build/<path>` in your source code.

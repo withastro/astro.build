@@ -1,6 +1,6 @@
 import fs from 'node:fs/promises';
 import * as ghActions from '@actions/core';
-import octokit from '@octokit/graphql';
+import { graphql } from '@octokit/graphql';
 import { chromium } from '@playwright/test';
 import { parseHTML } from 'linkedom';
 import sharp from 'sharp';
@@ -27,7 +27,7 @@ class ShowcaseScraper {
 		if (!process.env.GITHUB_TOKEN) {
 			throw new Error('GITHUB_TOKEN env variable must be set to run.');
 		}
-		this.#query = octokit.graphql.defaults({
+		this.#query = graphql.defaults({
 			headers: {
 				authorization: `token ${process.env.GITHUB_TOKEN}`,
 			},
@@ -771,6 +771,8 @@ const scraper = new ShowcaseScraper({
 		'https://x7md.net',
 		'https://yuxxeun.now.sh',
 		'https://zawody.agilix.dog',
+		// 2026-12-18 - moved to a new domain; url: field updated
+		'https://bitcoin-institute.pages.dev',
 		// Migrated away from Astro - 2026/07/17
 		'https://farrosfr.com',
 		'https://ffbloggen.nl/',
@@ -816,6 +818,15 @@ const scraper = new ShowcaseScraper({
 		'https://room-tba.uplbtools.me',
 		// 2026-10-23 - already included as HTTPS
 		'http://www.equipmentcapitalindex.com',
+		// 2026-11-23
+		'https://anibadigital.com',
+		// 2026-12-04
+		'https://motivationfourzero.com',
+		'https://www.goldlinedc.nl',
+		// 2026-12-16
+		'http://shipfolio.io', // HTTP version already tracked with HTTPS
+		// 2026-12-24
+		'http://www.mathsws.com', // HTTP version already tracked with HTTPS
 	],
 });
 await scraper.run();
