@@ -23,23 +23,10 @@ const logos = [
 	<div class="landing-section gap-4 sm:gap-6">
 		<p class="font-light text-balance">Used by the largest companies around the world:</p>
 
-		<div class="astro-user-logos flex flex-wrap items-center justify-center gap-x-8 gap-y-6 sm:gap-x-10 sm:gap-y-8 px-4 max-h-64 -mb-16 sm:mb-0">
+		<div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-6 sm:gap-x-10 sm:gap-y-8 px-4">
 			{logos.map((logo) => (
 				<Icon name={logo.icon} class:list={['w-auto', logo.classes]} aria-label={logo.label} />
 			))}
 		</div>
 	</div>
 </div>
-
-<style>
-	.astro-user-logos {
-		mask-image: linear-gradient(to bottom, white, white 33%, transparent);
-		mask-size: 100% 16rem;
-	}
-
-	@media (min-width: 640px) {
-		.astro-user-logos {
-			mask-image: none;
-		}
-	}
-</style>
